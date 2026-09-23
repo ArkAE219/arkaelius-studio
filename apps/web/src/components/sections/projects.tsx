@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
@@ -51,11 +53,14 @@ export function Projects() {
               {/* Project Preview */}
 
               <div className="relative h-56 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-violet-500/30 via-fuchsia-500/20 to-cyan-500/30 transition-transform duration-500 group-hover:scale-110" />
-
-                <div className="absolute inset-0 flex items-center justify-center text-6xl opacity-20">
-                  🚀
-                </div>
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
               </div>
 
               {/* Content */}
@@ -90,15 +95,18 @@ export function Projects() {
 
                 <div className="mt-8">
                   <Button
+                    asChild
                     variant="premium"
                     className="w-full"
                   >
-                    View Project
+                    <Link href="#contact">
+                      Discuss a Similar Project
 
-                    <ArrowUpRight
-                      className="ml-2 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                      size={18}
-                    />
+                      <ArrowUpRight
+                        className="ml-2 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                        size={18}
+                      />
+                    </Link>
                   </Button>
                 </div>
               </div>

@@ -53,8 +53,8 @@ export function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           <ThemeToggle />
 
-          <Button variant="premium">
-            Let's Talk
+          <Button asChild variant="premium">
+            <Link href="#contact">Let's Talk</Link>
           </Button>
         </div>
 
@@ -85,8 +85,10 @@ export function Navbar() {
             <div className="mt-4 flex items-center justify-between">
               <ThemeToggle />
 
-              <Button variant="premium">
-                Let's Talk
+              <Button asChild variant="premium">
+                <Link href="#contact" onClick={() => setOpen(false)}>
+                  Let's Talk
+                </Link>
               </Button>
             </div>
           </nav>

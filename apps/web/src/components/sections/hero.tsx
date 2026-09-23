@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { BackgroundGlow } from "@/components/common/background-glow";
@@ -13,6 +14,7 @@ export function Hero() {const heroRef = useRef<HTMLElement>(null);
 useGsapReveal(heroRef);
   return (
   <section
+  id="home"
   ref={heroRef}
   className="relative flex min-h-screen items-center justify-center overflow-hidden px-6"
 >
@@ -58,20 +60,19 @@ useGsapReveal(heroRef);
 
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <Magnetic>
-          <Button variant="premium">
-  Get Started
-</Button>
-</Magnetic>
+            <Button asChild variant="premium">
+              <Link href="#contact">Get Started</Link>
+            </Button>
+          </Magnetic>
 
 
   <Button
-  size="lg"
-  variant="outline"
-  className="border-white/10 bg-white/5 backdrop-blur hover:bg-white/10"
->
-
-    View Projects
-
+    asChild
+    size="lg"
+    variant="outline"
+    className="border-white/10 bg-white/5 backdrop-blur hover:bg-white/10"
+  >
+    <Link href="#projects">View Projects</Link>
   </Button>
         </div>
         <motion.div

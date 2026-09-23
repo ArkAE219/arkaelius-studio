@@ -5,7 +5,7 @@ import { whyUs } from "@/data/why-us";
 
 export function WhyUs() {
   return (
-    <section className="py-28">
+    <section id="why-us" className="py-28">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-16 text-center">
           <p className="text-sm font-medium uppercase tracking-[0.3em] text-violet-500">

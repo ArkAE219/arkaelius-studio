@@ -11,8 +11,6 @@ import { Services } from "@/components/sections/services";
 import { Process } from "@/components/sections/process";
 import { Projects } from "@/components/sections/projects";
 import { WhyUs } from "@/components/sections/why-us";
-import { CTA } from "@/components/sections/cta";
-import { Testimonials } from "@/components/sections/testimonials";
 import { ContactCTA } from "@/components/sections/contact-cta";
 import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/layout/footer";
@@ -43,8 +41,6 @@ export default function HomePage() {
             <Process />
             <Projects />
             <WhyUs />
-            <CTA />
-            <Testimonials />
             <ContactCTA />
             <Contact />
             <Footer />

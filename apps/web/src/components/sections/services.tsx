@@ -11,6 +11,7 @@ export function Services() {const sectionRef = useRef<HTMLElement>(null);
 useGsapReveal(sectionRef);
   return (
     <section
+  id="services"
   ref={sectionRef}
   className="py-28"
 >

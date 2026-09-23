@@ -1,6 +1,7 @@
 export const projects = [
   {
     title: "AI Healthcare Platform",
+    image: "/projects/healthcare.png",
     category: "Web Application",
     description:
       "An AI-powered healthcare platform for patient management, appointments and intelligent diagnostics.",
@@ -10,6 +11,7 @@ export const projects = [
   },
   {
     title: "Farmer Marketplace",
+    image: "/projects/farmer.png",
     category: "Startup",
     description:
       "A B2B marketplace connecting farmers directly with buyers using a modern digital platform.",
@@ -19,6 +21,7 @@ export const projects = [
   },
   {
     title: "AI SaaS Dashboard",
+    image: "/projects/dashboard.png",
     category: "Dashboard",
     description:
       "A modern analytics dashboard powered by AI for insights, automation and reporting.",

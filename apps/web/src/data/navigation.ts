@@ -4,20 +4,20 @@ export const navigation = [
     href: "#home",
   },
   {
-    label: "About",
-    href: "#about",
-  },
-  {
     label: "Services",
     href: "#services",
   },
   {
-    label: "Projects",
+    label: "Work",
     href: "#projects",
   },
   {
-    label: "Pricing",
-    href: "#pricing",
+    label: "Process",
+    href: "#process",
+  },
+  {
+    label: "Why Us",
+    href: "#why-us",
   },
   {
     label: "Contact",

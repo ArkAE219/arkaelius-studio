@@ -1,12 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 
 export function ContactCTA() {
   return (
     <section
-      id="contact"
       className="py-28"
     >
       <div className="mx-auto max-w-5xl px-6">
@@ -30,12 +30,14 @@ export function ContactCTA() {
           </p>
 
           <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Button variant="premium" size="lg">
-              Start a Project
+            <Button asChild variant="premium" size="lg">
+              <Link href="#contact">Start a Project</Link>
             </Button>
 
-            <Button variant="outline" size="lg">
-              Schedule a Call
+            <Button asChild variant="outline" size="lg">
+              <a href="mailto:arkaeliusstudio@gmail.com?subject=Project%20Discussion">
+                Schedule a Call
+              </a>
             </Button>
           </div>
         </motion.div>
