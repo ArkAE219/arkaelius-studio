@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Providers } from "@/providers/providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,7 +17,6 @@ export const metadata: Metadata = {
   authors: [{ name: "ArkAelius Studio" }],
   creator: "ArkAelius Studio",
   metadataBase: new URL("https://arkaelius-studio-web.vercel.app"),
-
   openGraph: {
     title: "ArkAelius Studio",
     description: "Build the Future with AI",
@@ -25,7 +25,6 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
-
   twitter: {
     card: "summary_large_image",
     title: "ArkAelius Studio",
@@ -39,8 +38,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

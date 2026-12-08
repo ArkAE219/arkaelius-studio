@@ -11,7 +11,7 @@ export function LoadingScreen({ loading }: LoadingScreenProps) {
     <AnimatePresence>
       {loading && (
         <motion.div
-          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#050816]"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-background"
           initial={{ opacity: 1 }}
           exit={{
             opacity: 0,
@@ -22,9 +22,7 @@ export function LoadingScreen({ loading }: LoadingScreenProps) {
         >
           <div className="flex flex-col items-center gap-6">
             <motion.div
-              animate={{
-                rotate: 360,
-              }}
+              animate={{ rotate: 360 }}
               transition={{
                 repeat: Infinity,
                 duration: 1.2,
@@ -35,13 +33,8 @@ export function LoadingScreen({ loading }: LoadingScreenProps) {
 
             <motion.h1
               initial={{ opacity: 0, y: 10 }}
-              animate={{
-                opacity: 1,
-                y: 0,
-              }}
-              transition={{
-                delay: 0.2,
-              }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
               className="bg-gradient-to-r from-violet-500 via-fuchsia-500 to-cyan-400 bg-clip-text text-4xl font-black text-transparent"
             >
               ArkAelius Studio

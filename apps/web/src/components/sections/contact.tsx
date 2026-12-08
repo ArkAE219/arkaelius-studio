@@ -58,6 +58,9 @@ export function Contact() {
     }
   }
 
+  const inputClass =
+    "rounded-xl border border-zinc-200 bg-zinc-50 p-4 text-zinc-900 placeholder:text-zinc-400 outline-none transition focus:border-violet-500/60 focus:ring-2 focus:ring-violet-500/20 dark:border-white/10 dark:bg-white/5 dark:text-white dark:placeholder:text-zinc-500";
+
   return (
     <section id="contact" className="py-28">
       <div className="mx-auto max-w-5xl px-6">
@@ -66,7 +69,7 @@ export function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl sm:p-10"
+          className="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm backdrop-blur-xl sm:p-10 dark:border-white/10 dark:bg-white/5"
         >
           <div className="text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.3em] text-violet-500">
@@ -82,7 +85,10 @@ export function Contact() {
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="mx-auto mt-10 grid max-w-3xl gap-6">
+          <form
+            onSubmit={handleSubmit}
+            className="mx-auto mt-10 grid max-w-3xl gap-6"
+          >
             <div className="grid gap-2">
               <label htmlFor="name" className="text-sm font-medium">
                 Name
@@ -97,7 +103,7 @@ export function Contact() {
                 minLength={2}
                 maxLength={100}
                 required
-                className="rounded-xl border border-white/10 bg-white/5 p-4 outline-none transition focus:border-violet-500/50 focus:ring-2 focus:ring-violet-500/20"
+                className={inputClass}
               />
             </div>
 
@@ -114,7 +120,7 @@ export function Contact() {
                 autoComplete="email"
                 maxLength={254}
                 required
-                className="rounded-xl border border-white/10 bg-white/5 p-4 outline-none transition focus:border-violet-500/50 focus:ring-2 focus:ring-violet-500/20"
+                className={inputClass}
               />
             </div>
 
@@ -131,7 +137,7 @@ export function Contact() {
                 minLength={10}
                 maxLength={5000}
                 required
-                className="resize-y rounded-xl border border-white/10 bg-white/5 p-4 outline-none transition focus:border-violet-500/50 focus:ring-2 focus:ring-violet-500/20"
+                className={`resize-y ${inputClass}`}
               />
             </div>
 

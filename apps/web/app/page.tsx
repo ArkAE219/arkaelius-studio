@@ -21,7 +21,7 @@ export default function HomePage() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
-    }, 2000);
+    }, 800);
 
     return () => clearTimeout(timer);
   }, []);
@@ -30,23 +30,19 @@ export default function HomePage() {
     <>
       <LoadingScreen loading={loading} />
 
-      {!loading && (
-        <>
-          <Navbar />
+      <Navbar />
 
-          <main>
-            <Hero />
-            <LogoCloud />
-            <Services />
-            <Process />
-            <Projects />
-            <WhyUs />
-            <ContactCTA />
-            <Contact />
-            <Footer />
-          </main>
-        </>
-      )}
+      <main>
+        <Hero />
+        <LogoCloud />
+        <Services />
+        <Process />
+        <Projects />
+        <WhyUs />
+        <ContactCTA />
+        <Contact />
+        <Footer />
+      </main>
     </>
   );
 }

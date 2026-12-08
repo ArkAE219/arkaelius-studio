@@ -10,13 +10,8 @@ import { projects } from "@/data/projects";
 
 export function Projects() {
   return (
-    <section
-      id="projects"
-      className="relative py-28"
-    >
+    <section id="projects" className="relative py-28">
       <div className="mx-auto max-w-7xl px-6">
-        {/* Heading */}
-
         <div className="mb-16 text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.35em] text-violet-500">
             Featured Projects
@@ -32,8 +27,6 @@ export function Projects() {
           </p>
         </div>
 
-        {/* Cards */}
-
         <div className="grid gap-8 lg:grid-cols-3">
           {projects.map((project, index) => (
             <motion.article
@@ -45,13 +38,9 @@ export function Projects() {
                 duration: 0.5,
                 delay: index * 0.15,
               }}
-              whileHover={{
-                y: -10,
-              }}
-              className="group overflow-hidden rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl transition-all duration-300 hover:border-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/10"
+              whileHover={{ y: -10 }}
+              className="group overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm backdrop-blur-xl transition-all duration-300 hover:border-violet-300 hover:shadow-2xl hover:shadow-violet-500/10 dark:border-white/10 dark:bg-white/5 dark:hover:border-violet-500/30"
             >
-              {/* Project Preview */}
-
               <div className="relative h-56 overflow-hidden">
                 <Image
                   src={project.image}
@@ -62,8 +51,6 @@ export function Projects() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
               </div>
-
-              {/* Content */}
 
               <div className="p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.3em] text-violet-500">
@@ -78,30 +65,21 @@ export function Projects() {
                   {project.description}
                 </p>
 
-                {/* Tech Stack */}
-
                 <div className="mt-6 flex flex-wrap gap-2">
-  {project.tech.map((tech) => (
-    <span
-      key={tech}
-      className="rounded-full border border-violet-500/20 bg-violet-500/10 px-3 py-1 text-xs text-violet-400"
-    >
-      {tech}
-    </span>
-  ))}
-</div>
-
-                {/* Button */}
+                  {project.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border border-violet-500/20 bg-violet-500/10 px-3 py-1 text-xs text-violet-700 dark:text-violet-400"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
 
                 <div className="mt-8">
-                  <Button
-                    asChild
-                    variant="premium"
-                    className="w-full"
-                  >
+                  <Button asChild variant="premium" className="w-full">
                     <Link href="#contact">
                       Discuss a Similar Project
-
                       <ArrowUpRight
                         className="ml-2 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
                         size={18}

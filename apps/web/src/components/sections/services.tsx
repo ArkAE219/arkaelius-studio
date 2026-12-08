@@ -1,23 +1,19 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useRef } from "react";
 
 import { services } from "@/data/services";
-import { useRef } from "react";
 import { useGsapReveal } from "@/hooks/use-gsap-reveal";
 
-export function Services() {const sectionRef = useRef<HTMLElement>(null);
+export function Services() {
+  const sectionRef = useRef<HTMLElement>(null);
 
-useGsapReveal(sectionRef);
+  useGsapReveal(sectionRef);
+
   return (
-    <section
-  id="services"
-  ref={sectionRef}
-  className="py-28"
->
+    <section id="services" ref={sectionRef} className="py-28">
       <div className="mx-auto max-w-7xl px-6">
-        {/* Heading */}
-
         <div className="mb-16 text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.35em] text-violet-500">
             Our Services
@@ -33,8 +29,6 @@ useGsapReveal(sectionRef);
           </p>
         </div>
 
-        {/* Cards */}
-
         <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
           {services.map((service, index) => {
             const Icon = service.icon;
@@ -49,12 +43,10 @@ useGsapReveal(sectionRef);
                   duration: 0.5,
                   delay: index * 0.15,
                 }}
-                whileHover={{
-                  y: -10,
-                }}
-                className="group overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl transition-all duration-300 hover:border-violet-500/30 hover:shadow-2xl hover:shadow-violet-500/10"
+                whileHover={{ y: -10 }}
+                className="group overflow-hidden rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm backdrop-blur-xl transition-all duration-300 hover:border-violet-300 hover:shadow-2xl hover:shadow-violet-500/10 dark:border-white/10 dark:bg-white/5 dark:hover:border-violet-500/30"
               >
-                <div className="mb-8 inline-flex rounded-2xl bg-gradient-to-br from-violet-500/20 to-cyan-500/20 p-5 text-violet-400 transition-transform duration-300 group-hover:scale-110">
+                <div className="mb-8 inline-flex rounded-2xl bg-gradient-to-br from-violet-500/20 to-cyan-500/20 p-5 text-violet-600 transition-transform duration-300 group-hover:scale-110 dark:text-violet-400">
                   <Icon size={32} />
                 </div>
 

@@ -60,16 +60,22 @@ export function Navbar() {
 
         {/* Mobile */}
         <button
+          type="button"
           onClick={() => setOpen(!open)}
           className="md:hidden"
-          aria-label="Toggle menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
         >
           {open ? <X size={26} /> : <Menu size={26} />}
         </button>
       </div>
 
       {open && (
-        <div className="border-t border-white/10 bg-background/95 backdrop-blur-xl md:hidden">
+        <div
+          id="mobile-navigation"
+          className="border-t border-white/10 bg-background/95 backdrop-blur-xl md:hidden"
+        >
           <nav className="flex flex-col gap-6 p-6">
             {navigation.map((item) => (
               <Link

@@ -1,10 +1,10 @@
-const companies = [
-  "OpenAI",
-  "Google",
-  "Microsoft",
-  "AWS",
-  "Vercel",
-  "GitHub",
+const technologies = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Python",
+  "Node.js",
+  "AI / LLMs",
 ];
 
 export function LogoCloud() {
@@ -16,12 +16,12 @@ export function LogoCloud() {
         </p>
 
         <div className="grid grid-cols-2 gap-8 text-center sm:grid-cols-3 lg:grid-cols-6">
-          {companies.map((company) => (
+          {technologies.map((technology) => (
             <div
-              key={company}
+              key={technology}
               className="text-lg font-semibold text-zinc-500 transition hover:text-violet-500"
             >
-              {company}
+              {technology}
             </div>
           ))}
         </div>
