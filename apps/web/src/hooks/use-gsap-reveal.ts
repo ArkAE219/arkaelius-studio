@@ -1,29 +1,36 @@
 "use client";
 
 import { useEffect, RefObject } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
 
 export function useGsapReveal<T extends HTMLElement>(
   ref: RefObject<T | null>
 ) {
   useEffect(() => {
-    if (!ref.current) return;
+    const el = ref.current;
+    if (!el) return;
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion) return;
 
     const animation = gsap.fromTo(
-      ref.current,
+      el,
       {
         opacity: 0,
-        y: 60,
+        y: 32,
       },
       {
         opacity: 1,
         y: 0,
-        duration: 1,
+        duration: 0.75,
         ease: "power3.out",
         scrollTrigger: {
-          trigger: ref.current,
-          start: "top 85%",
-          toggleActions: "play none none reverse",
+          trigger: el,
+          start: "top 88%",
+          once: true,
         },
       }
     );

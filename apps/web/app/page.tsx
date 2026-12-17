@@ -1,48 +1,59 @@
-"use client";
-
-import { useEffect, useState } from "react";
-
-import { LoadingScreen } from "@/components/common/loading-screen";
-
 import { Navbar } from "@/components/layout/navbar";
-import { Hero } from "@/components/sections/hero";
-import { LogoCloud } from "@/components/sections/logo-cloud";
-import { Services } from "@/components/sections/services";
-import { Process } from "@/components/sections/process";
-import { Projects } from "@/components/sections/projects";
-import { WhyUs } from "@/components/sections/why-us";
-import { ContactCTA } from "@/components/sections/contact-cta";
-import { Contact } from "@/components/sections/contact";
 import { Footer } from "@/components/layout/footer";
+import { Hero } from "@/components/sections/hero";
+import { About } from "@/components/sections/about";
+import { Services } from "@/components/sections/services";
+import { Projects } from "@/components/sections/projects";
+import { Process } from "@/components/sections/process";
+import { Pricing } from "@/components/sections/pricing";
+import { Team } from "@/components/sections/team";
+import { FAQ } from "@/components/sections/faq";
+import { Contact } from "@/components/sections/contact";
+import { STUDIO_CONTACT } from "@/data/seed";
+import { getPricingTiers, getProjects, getServices } from "@/lib/db";
 
-export default function HomePage() {
-  const [loading, setLoading] = useState(true);
+export const dynamic = "force-dynamic";
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 800);
+export default async function HomePage() {
+  const [services, projects, pricing] = await Promise.all([
+    getServices(),
+    getProjects(),
+    getPricingTiers(),
+  ]);
 
-    return () => clearTimeout(timer);
-  }, []);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: STUDIO_CONTACT.brand,
+    url: STUDIO_CONTACT.website,
+    email: STUDIO_CONTACT.email,
+    description:
+      "AI and software engineering studio building websites, SaaS platforms, and intelligent automation.",
+    sameAs: [STUDIO_CONTACT.github],
+  };
 
   return (
     <>
-      <LoadingScreen loading={loading} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
 
       <Navbar />
 
-      <main>
+      <main id="main-content">
         <Hero />
-        <LogoCloud />
-        <Services />
+        <About />
+        <Services services={services} />
+        <Projects projects={projects} />
         <Process />
-        <Projects />
-        <WhyUs />
-        <ContactCTA />
-        <Contact />
-        <Footer />
+        <Pricing tiers={pricing} />
+        <Team />
+        <FAQ />
+        <Contact services={services} />
       </main>
+
+      <Footer />
     </>
   );
 }

@@ -1,64 +1,138 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useRef } from "react";
+import {
+  ArrowUpRight,
+  Brain,
+  Code2,
+  Globe,
+  Layers,
+  Palette,
+  ShoppingBag,
+  Workflow,
+  type LucideIcon,
+} from "lucide-react";
+import type { ServiceItem } from "@/types/studio";
 
-import { services } from "@/data/services";
-import { useGsapReveal } from "@/hooks/use-gsap-reveal";
+const ICON_MAP: Record<ServiceItem["iconName"], LucideIcon> = {
+  brain: Brain,
+  globe: Globe,
+  layers: Layers,
+  palette: Palette,
+  workflow: Workflow,
+  "shopping-bag": ShoppingBag,
+  code: Code2,
+};
 
-export function Services() {
-  const sectionRef = useRef<HTMLElement>(null);
+interface ServicesProps {
+  services: ServiceItem[];
+}
 
-  useGsapReveal(sectionRef);
+export function Services({ services }: ServicesProps) {
+  function handleSelectService(serviceTitle: string) {
+    window.dispatchEvent(
+      new CustomEvent("arkaelius:prefill-contact", {
+        detail: { serviceRequired: serviceTitle },
+      })
+    );
+    const contactEl = document.getElementById("contact");
+    contactEl?.scrollIntoView({ behavior: "smooth" });
+  }
 
   return (
-    <section id="services" ref={sectionRef} className="py-28">
+    <section id="services" className="border-b border-border py-24 lg:py-28">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-16 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-violet-500">
-            Our Services
-          </p>
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
+              Capabilities &amp; Services
+            </p>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+              End-to-end engineering from concept to production.
+            </h2>
+          </div>
 
-          <h2 className="mt-5 text-4xl font-bold md:text-5xl">
-            What We Build
-          </h2>
-
-          <p className="mx-auto mt-6 max-w-2xl text-zinc-600 dark:text-zinc-400">
-            We combine design, engineering and AI to create modern digital
-            products that help businesses launch faster and grow smarter.
+          <p className="max-w-md text-sm leading-6 text-muted sm:text-base">
+            Every engagement combines product clarity, clean code, and modern
+            AI or web architecture tailored to your exact stage.
           </p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => {
-            const Icon = service.icon;
+            const Icon = ICON_MAP[service.iconName] ?? Code2;
+            const isLeadSpan = index === 0 && services.length % 3 === 1;
 
             return (
               <motion.article
-                key={service.title}
-                initial={{ opacity: 0, y: 40 }}
+                key={service.id}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.15,
-                }}
-                whileHover={{ y: -10 }}
-                className="group overflow-hidden rounded-3xl border border-zinc-200 bg-white p-8 shadow-sm backdrop-blur-xl transition-all duration-300 hover:border-violet-300 hover:shadow-2xl hover:shadow-violet-500/10 dark:border-white/10 dark:bg-white/5 dark:hover:border-violet-500/30"
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.45, delay: Math.min(index * 0.05, 0.25) }}
+                className={`group flex flex-col justify-between rounded-2xl border border-border bg-background p-7 transition-all duration-200 hover:border-border-strong hover:bg-surface/60 ${
+                  isLeadSpan ? "lg:col-span-3 lg:grid lg:grid-cols-12 lg:gap-8" : ""
+                }`}
               >
-                <div className="mb-8 inline-flex rounded-2xl bg-gradient-to-br from-violet-500/20 to-cyan-500/20 p-5 text-violet-600 transition-transform duration-300 group-hover:scale-110 dark:text-violet-400">
-                  <Icon size={32} />
+                <div className={isLeadSpan ? "lg:col-span-5" : ""}>
+                  <div className="flex items-center justify-between">
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-accent transition-colors group-hover:border-accent/40">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <span className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
+                      {service.shortLabel}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-6 text-xl font-semibold tracking-tight text-foreground">
+                    {service.title}
+                  </h3>
+
+                  <p className="mt-3 text-sm leading-6 text-muted">
+                    {service.description}
+                  </p>
                 </div>
 
-                <h3 className="mb-4 text-2xl font-bold">
-                  {service.title}
-                </h3>
+                <div
+                  className={
+                    isLeadSpan
+                      ? "mt-6 flex flex-col justify-between border-t border-border pt-6 lg:col-span-7 lg:mt-0 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8"
+                      : "mt-6 border-t border-border pt-5"
+                  }
+                >
+                  <ul
+                    className={`space-y-2 ${
+                      isLeadSpan ? "grid gap-x-6 gap-y-2 sm:grid-cols-2" : ""
+                    }`}
+                  >
+                    {service.deliverables.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-xs leading-5 text-muted"
+                      >
+                        <span
+                          className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
 
-                <p className="leading-7 text-zinc-600 dark:text-zinc-400">
-                  {service.description}
-                </p>
-
-                <div className="mt-8 h-1 w-0 rounded-full bg-gradient-to-r from-violet-500 to-cyan-400 transition-all duration-300 group-hover:w-full" />
+                  <div className="mt-6">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectService(service.title)}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-sm"
+                    >
+                      Inquire about {service.title}
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
+                </div>
               </motion.article>
             );
           })}

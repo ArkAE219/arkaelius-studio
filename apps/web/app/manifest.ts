@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Build the Future with AI",
     start_url: "/",
     display: "standalone",
-    background_color: "#09090B",
-    theme_color: "#8B5CF6",
+    background_color: "#ffffff",
+    theme_color: "#09090b",
     icons: [
       {
         src: "/favicon.ico",
